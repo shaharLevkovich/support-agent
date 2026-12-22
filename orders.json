@@ -1,0 +1,55 @@
+{
+    "orders" : [{
+        "orderNumber": "124536",
+        "status": "delivered",
+        "shippingDate": "2026-12-10",
+        "estimatedDelivery": "2026-12-15",
+        "deliveryDate": "2026-12-15",
+        "items":["Farm bottle", "Farm lunch box", "Farm charms"],
+        "totalAmount": 200.0,
+        "currency": "ILS",
+        "customerName": "Linoy Cohen",
+        "customerEmail": "linoy@example.com",
+        "customerPhone": "050-0000000",
+        "address": "Ravutsky 55, Raanana"
+    },{
+        "orderNumber": "324617",
+        "status": "shipped",
+        "shippingDate": "2026-12-19",
+        "estimatedDelivery": "2026-12-22",
+        "deliveryDate": "",
+        "items":["Safety fence"],
+        "totalAmount": 768.00,
+        "currency": "ILS",
+        "customerName": "Shira Hen",
+        "customerEmail": "shira@example.com",
+        "customerPhone": "054-0000000",
+        "address": "shoval 89, Haifa"
+    },{
+        "orderNumber": "562734",
+        "status": "processing",
+        "shippingDate": "2026-12-25",
+        "estimatedDelivery": "2026-12-28",
+        "deliveryDate": "",
+        "items":["letter matte E", "letter matte M", "letter matte M", "letter matte A"],
+        "totalAmount": 200.00,
+        "currency": "ILS",
+        "customerName": "Ido Golan",
+        "customerEmail": "ido@example.com",
+        "customerPhone": "050-0000001",
+        "address": "Bazal 17, Herzelia"
+    },{
+        "orderNumber": "967542",
+        "status": "cancel",
+        "shippingDate": "",
+        "estimatedDelivery": "",
+        "deliveryDate": "",
+        "items":["Diaper bag", "Pacifier"],
+        "totalAmount": 350.00,
+        "currency": "ILS",
+        "customerName": "Noa Levi",
+        "customerEmail": "noa@example.com",
+        "customerPhone": "050-0000002",
+        "address": "Tamar 12, Holon"
+    }]
+}
