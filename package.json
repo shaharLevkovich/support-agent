@@ -1,0 +1,25 @@
+{
+  "name": "support-agent",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/shaharLevkovich/support-agent.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/shaharLevkovich/support-agent/issues"
+  },
+  "homepage": "https://github.com/shaharLevkovich/support-agent#readme",
+  "type": "module",
+  "dependencies": {
+    "@anthropic-ai/sdk": "^1.24.0",
+    "@huggingface/transformers": "^4.3.2"
+  }
+}
