@@ -11,10 +11,3 @@ export async function searchPolicy(question){
         text: chunk.text,
     }));
 }
-
-if (import.meta.url === `file://${process.argv[1]}`) {
-  const question = process.argv[2] ?? "Can I return swimwear?";
-  const ans = await searchPolicy(question);
-  console.log("Question:", question);
-  console.log("Answer:", ans);
-}
