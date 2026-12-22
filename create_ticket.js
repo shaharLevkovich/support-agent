@@ -35,6 +35,3 @@ export function createTicket(summary, orderNumber){
     }
     return { ticketId, message: "Ticket created" };
 }
-
-console.log(createTicket("Test issue one", "124536"));
-console.log(createTicket("Test issue two"));
