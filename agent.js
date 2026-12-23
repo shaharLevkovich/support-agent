@@ -1,7 +1,7 @@
 import Anthropic from "@anthropic-ai/sdk";
-import { getOrderStatus } from "./getOrderStatus.js";
-import { searchPolicy } from "./searchPolicy.js";
-import { createTicket } from "./createTicket.js";
+import { getOrderStatus } from "./get_order_status.js";
+import { searchPolicy } from "./search_policy.js";
+import { createTicket } from "./create_ticket.js";
 const client = new Anthropic();
 
 const tools = [
@@ -24,20 +24,22 @@ const tools = [
     },
   },
   {
-    name: "search_policy",
-    description:
-    "Search the store's policy document and return the most relevant sections (title and text). " +
-    "Use when the customer asks about store rules such as returns, exchanges, refunds, shipping fees or gifts. " +
-    "Answer only from what this tool returns. " +
-    "If no section answers the question, tell the customer you could not find it in the policy, and do not guess.",
-      type: "object",
-      properties: {
-        question: {
-          type: "string",
-          description: "The customer's question about store policy, written as a full, self-contained question, e.g. 'Can I return an opened tent?",
+        name: "search_policy",
+        description:
+        "Search the store's policy document and return the most relevant sections (title and text). " +
+        "Use when the customer asks about store rules such as returns, exchanges, refunds, shipping fees or gifts. " +
+        "Answer only from what this tool returns. " +
+        "If no section answers the question, tell the customer you could not find it in the policy, and do not guess.",
+        input_schema: {
+            type: "object",
+            properties: {
+                question: {
+                type: "string",
+                description: "The customer's question about store policy, written as a full, self-contained question, e.g. 'Can I return an opened tent?",
+                },
+            },
+            required: ["question"],
         },
-      },
-      required: ["question"],
     },
     {
         name: "create_ticket",
@@ -87,3 +89,50 @@ Before opening a ticket, tell the customer you are doing so. Write a short summa
 Keep answers short, clear and polite.
 Only share information that came from the tools. Never ask for passwords or payment card details.
 You can only help with questions about orders and the store's policies. If the customer asks about something else, politely say that you can only help with those topics, and do not answer the unrelated question. Do not open a ticket for unrelated questions.`;
+
+const toolFunctions = {
+  get_order_status: (input) => getOrderStatus(input.order_number),
+  search_policy: (input) => searchPolicy(input.question),
+  create_ticket: (input) => createTicket(input.summary, input.order_number),
+};
+
+export async function runAgent(userMessage) {
+  const messages = [{ role: "user", content: userMessage }];
+
+  const MAX_ROUNDS = 8;
+  for (let round = 0; round < MAX_ROUNDS; round++) {
+    const response = await client.messages.create({
+        model: "claude-sonnet-5-5",
+        max_tokens: 1000,
+        system: SYSTEM_PROMPT,
+        tools: tools,          // new: tells Claude which tools exist
+        messages: messages,    // the growing conversation
+    });
+
+    messages.push({ role: "assistant", content: response.content });
+    if (response.stop_reason === "end_turn") {
+        return response.content.find((block) => block.type === "text")?.text ?? "";
+    }
+    const toolResults = [];
+
+    for (const block of response.content) {
+        if (block.type === "tool_use") {
+            let result;
+            try {
+                result = await toolFunctions[block.name](block.input);
+            } catch (err) {
+                console.error(`Tool ${block.name} failed:`, err.message);
+                result = { error: "The tool failed. Try again or open a ticket." };
+            }
+            toolResults.push({
+            type: "tool_result",
+            tool_use_id: block.id,
+            content: JSON.stringify(result),
+            });
+        }
+    }
+
+    messages.push({ role: "user", content: toolResults });
+  }
+  return "Sorry, I could not complete this request. Please try again.";
+}
