@@ -59,5 +59,3 @@ node ask.js "Where is order 124536?"
 ```
 
 The first run downloads a small embeddings model (about 25 to 90 MB) and caches it locally. No second API key is needed.
-
-Try also: `node ask.js "I want to talk to a person"` (creates a ticket in `tickets.json`) and `node ask.js "What is the weather today?"` (politely declined).
