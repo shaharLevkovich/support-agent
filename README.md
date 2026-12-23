@@ -55,7 +55,7 @@ git clone https://github.com/shaharLevkovich/support-agent
 cd support-agent
 npm install
 export ANTHROPIC_API_KEY="your-key-here"
-node ask.js "Where is order 124536?"
+node -e 'import("./agent.js").then(async m => console.log(await m.runAgent("Where is my order 124536?")))'        
 ```
 
 The first run downloads a small embeddings model (about 25 to 90 MB) and caches it locally. No second API key is needed.
